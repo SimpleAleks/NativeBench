@@ -1,0 +1,22 @@
+@NativeBench_Hosts_Api_HostAddress = http://localhost:5021
+
+### Получить заказ по идентификатору
+@orderId = 1
+GET {{NativeBench_Hosts_Api_HostAddress}}/Order/{{orderId}}
+
+### Создать заказ
+POST {{NativeBench_Hosts_Api_HostAddress}}/Order
+Content-Type: application/json
+
+{
+    "UserId": 1,
+    "Products": {
+      "12": 55,
+      "20": 14,
+      "6": 150
+    }
+}
+
+### Получить статистику пользователя по заказам
+@userId = 1
+GET {{NativeBench_Hosts_Api_HostAddress}}/User/{{userId}}/order-statistic

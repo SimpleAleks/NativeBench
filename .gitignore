@@ -177,3 +177,4 @@ paket-files/
 .cr/
 __pycache__/
 *.pyc
+**/Generated/
