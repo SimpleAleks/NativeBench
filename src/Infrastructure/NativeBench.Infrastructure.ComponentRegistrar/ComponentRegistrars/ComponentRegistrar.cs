@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NativeBench.Application.Contexts.Orders.Repositories;
@@ -8,13 +7,14 @@ using NativeBench.Application.Contexts.Products.Repositories;
 using NativeBench.Application.Contexts.Products.Services;
 using NativeBench.Application.Contexts.Users.Repositories;
 using NativeBench.Application.Contexts.Users.Services;
-using NativeBench.Applications.Handlers.Contexts.Orders.OrderCreate;
+using NativeBench.Application.Mappers;
+using NativeBench.Applications.Handlers.Contexts.Orders.GetById;
 using NativeBench.Infrastructure.ComponentRegistrar.Behaviours;
-using NativeBench.Infrastructure.ComponentRegistrar.MapperProfiles;
 using NativeBench.Infrastructure.DataAccess.Contexts.Orders.Repositories;
 using NativeBench.Infrastructure.DataAccess.Contexts.Products.Repositories;
 using NativeBench.Infrastructure.DataAccess.Contexts.Users.Repositories;
 using NativeBench.Infrastructure.DataAccess.DbContexts;
+using NativeBench.Infrastructure.MapperConfiguration;
 using NativeBench.Infrastructure.Repositories;
 
 namespace NativeBench.Infrastructure.ComponentRegistrar.ComponentRegistrars;
@@ -27,7 +27,7 @@ public static class ComponentRegistrar
         services.AddMapper();
         services.AddServices();
         services.AddRepositories();
-        services.AddMediator();
+        services.AddMediatorPattern();
     }
 
     private static void AddServices(this IServiceCollection services)
@@ -45,12 +45,16 @@ public static class ComponentRegistrar
         services.AddScoped<IProductRepository, ProductRepository>();
     }
 
-    private static void AddMediator(this IServiceCollection services)
+    private static void AddMediatorPattern(this IServiceCollection services)
     {
-        services.AddMediatR(conf =>
+        services.AddMediator(options =>
         {
-            conf.AddOpenBehavior(typeof(TransactionBehaviour<,>), ServiceLifetime.Scoped);
-            conf.RegisterServicesFromAssemblyContaining<OrderCreateRequest>();
+            options.Namespace = "NativeBench.Hosts.Api";
+            options.ServiceLifetime = ServiceLifetime.Scoped;
+            // Only available from v3:
+            options.GenerateTypesAsInternal = true;
+            options.Assemblies = [typeof(ComponentRegistrar), typeof(GetByIdRequest)];
+            options.PipelineBehaviors = [typeof(TransactionBehaviour<,>)];
         });
     }
 
@@ -65,13 +69,6 @@ public static class ComponentRegistrar
 
     private static void AddMapper(this IServiceCollection services)
     {
-        services.AddAutoMapper(ConfigureAutoMapper);
-
-        void ConfigureAutoMapper(IMapperConfigurationExpression configure)
-        {
-            configure.AddProfile<OrderProfile>();
-            configure.AddProfile<UserProfile>();
-            configure.AddProfile<ProductProfile>();
-        }
+        services.AddScoped<IMapper, Mapper>();
     }
 }

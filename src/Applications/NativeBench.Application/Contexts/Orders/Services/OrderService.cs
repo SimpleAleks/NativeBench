@@ -1,9 +1,9 @@
 ﻿using System.Text.Json;
-using AutoMapper;
-using NativeBench.Application.Contexts.Orders.Models;
+using Microsoft.Extensions.Options;
 using NativeBench.Application.Contexts.Orders.Repositories;
 using NativeBench.Application.Contexts.Products.Services;
 using NativeBench.Application.Contexts.Users.Services;
+using NativeBench.Application.Mappers;
 using NativeBench.Contracts.Contexts.Orders;
 
 namespace NativeBench.Application.Contexts.Orders.Services;
@@ -15,6 +15,7 @@ public class OrderService : IOrderService
     private readonly IOrderItemRepository _orderItemRepository;
     private readonly IProductService _productService;
     private readonly IUserService _userService;
+    private readonly JsonSerializerOptions _jsonSerializerOptions;
     private readonly IMapper _mapper;
 
     /// <summary>
@@ -25,6 +26,7 @@ public class OrderService : IOrderService
         IOrderItemRepository orderItemRepository,
         IProductService productService,
         IUserService userService,
+        IOptions<JsonSerializerOptions> jsonSerializerOptions,
         IMapper mapper
     )
     {
@@ -32,6 +34,7 @@ public class OrderService : IOrderService
         _orderItemRepository = orderItemRepository;
         _productService = productService;
         _userService = userService;
+        _jsonSerializerOptions = jsonSerializerOptions.Value;
         _mapper = mapper;
     }
 
@@ -62,7 +65,7 @@ public class OrderService : IOrderService
         if (exceptProducts.Any())
         {
             throw new ArgumentException(
-                $"Не все продукты были найдены. Не найденные: {JsonSerializer.Serialize(exceptProducts)}");
+                $"Не все продукты были найдены. Не найденные: {JsonSerializer.Serialize(exceptProducts, _jsonSerializerOptions.GetTypeInfo(exceptProducts.GetType()))}");
         }
 
         var totalPrice = products.Select(x => dto.Products[x.Id] * x.Price).Sum();
@@ -72,8 +75,7 @@ public class OrderService : IOrderService
             throw new ArgumentException($"У пользователя недостаточно средств. UserBalance: '{userBalance}', TotalPrice: '{totalPrice}'", nameof(userBalance));
         }
 
-        var createModel = _mapper.Map<OrderCreateModel>(dto,
-            opts => opts.Items[nameof(OrderCreateModel.TotalPrice)] = totalPrice);
+        var createModel = _mapper.Map(dto, OrderStatusContracts.Created, totalPrice);
         
         var orderId = await _orderRepository.CreateAsync(createModel, cancellationToken);
         

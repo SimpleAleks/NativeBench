@@ -1,7 +1,4 @@
-﻿using System.Linq.Expressions;
-using Microsoft.EntityFrameworkCore.Query;
-
-namespace NativeBench.Infrastructure.Repositories;
+﻿namespace NativeBench.Infrastructure.Repositories;
 
 /// <summary>
 /// Базовый репозиторий.

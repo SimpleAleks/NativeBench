@@ -1,9 +1,8 @@
-﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using NativeBench.Application.Contexts.Products.Repositories;
 using NativeBench.Contracts.Contexts.Products;
 using NativeBench.Domain.Contexts.Products;
+using NativeBench.Infrastructure.MapperConfiguration;
 using NativeBench.Infrastructure.Repositories;
 
 namespace NativeBench.Infrastructure.DataAccess.Contexts.Products.Repositories;
@@ -12,15 +11,13 @@ namespace NativeBench.Infrastructure.DataAccess.Contexts.Products.Repositories;
 public class ProductRepository : IProductRepository
 {
     private readonly IRepository<Product> _repository;
-    private readonly IMapper _mapper;
 
     /// <summary>
     /// Инициализирует экземпляр <see cref="ProductRepository"/>.
     /// </summary>
-    public ProductRepository(IRepository<Product> repository, IMapper mapper)
+    public ProductRepository(IRepository<Product> repository)
     {
         _repository = repository;
-        _mapper = mapper;
     }
 
     /// <inheritdoc />
@@ -28,7 +25,7 @@ public class ProductRepository : IProductRepository
     {
         return _repository.Query()
             .Where(x => ids.Contains(x.Id))
-            .ProjectTo<ProductDto>(_mapper.ConfigurationProvider)
+            .ProjectTo<Product, ProductDto>()
             .ToArrayAsync(cancellationToken);
     }
 }

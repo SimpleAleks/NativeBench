@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NativeBench.Domain.Contexts.Orders;
-using NativeBench.Domain.Contexts.Products;
 
 namespace NativeBench.Infrastructure.DataAccess.Contexts.Orders.Configuration;
 

@@ -1,10 +1,10 @@
-﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using NativeBench.Application.Contexts.Orders.Models;
 using NativeBench.Application.Contexts.Orders.Repositories;
+using NativeBench.Application.Mappers;
 using NativeBench.Contracts.Contexts.Orders;
 using NativeBench.Domain.Contexts.Orders;
+using NativeBench.Infrastructure.MapperConfiguration;
 using NativeBench.Infrastructure.Repositories;
 
 namespace NativeBench.Infrastructure.DataAccess.Contexts.Orders.Repositories;
@@ -32,14 +32,14 @@ public class OrderRepository : IOrderRepository
     {
         return _repository.Query()
             .Where(x => x.Id == id)
-            .ProjectTo<OrderFullDto>(_mapper.ConfigurationProvider)
+            .ProjectTo<Order, OrderFullDto>()
             .FirstOrDefaultAsync(cancellationToken);
     }
 
     /// <inheritdoc />
     public async Task<int> CreateAsync(OrderCreateModel createModel, CancellationToken cancellationToken)
     {
-        var entity = _mapper.Map<Order>(createModel);
+        var entity = _mapper.Map<OrderCreateModel, Order>(createModel);
         await _repository.AddAsync(entity, cancellationToken);
         return entity.Id;
     }

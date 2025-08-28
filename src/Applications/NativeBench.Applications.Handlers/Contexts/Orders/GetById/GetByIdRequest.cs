@@ -1,5 +1,4 @@
-﻿using MediatR;
-using NativeBench.Application.Contexts.Orders.Services;
+﻿using Mediator;
 using NativeBench.Contracts.Contexts.Orders;
 
 namespace NativeBench.Applications.Handlers.Contexts.Orders.GetById;
@@ -13,24 +12,4 @@ public class GetByIdRequest(int id) : IRequest<OrderFullDto?>
     /// Идентификатор заказа.
     /// </summary>
     public int Id { get; } = id;
-}
-
-/// <inheritdoc />
-public class GetByIdRequestHandler : IRequestHandler<GetByIdRequest, OrderFullDto?>
-{
-    private readonly IOrderService _orderService;
-
-    /// <summary>
-    /// Инициализирует экземпляр <see cref="GetByIdRequestHandler"/>.
-    /// </summary>
-    public GetByIdRequestHandler(IOrderService orderService)
-    {
-        _orderService = orderService;
-    }
-
-    /// <inheritdoc />
-    public Task<OrderFullDto?> Handle(GetByIdRequest request, CancellationToken cancellationToken)
-    {
-        return _orderService.GetById(request.Id, cancellationToken);
-    }
 }

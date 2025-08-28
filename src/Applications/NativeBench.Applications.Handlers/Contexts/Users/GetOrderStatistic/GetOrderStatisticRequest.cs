@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using NativeBench.Contracts.Contexts.Users;
 
 namespace NativeBench.Applications.Handlers.Contexts.Users.GetOrderStatistic;

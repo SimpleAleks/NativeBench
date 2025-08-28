@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using NativeBench.Contracts.Contexts.Orders;
 
 namespace NativeBench.Applications.Handlers.Contexts.Orders.OrderCreate;

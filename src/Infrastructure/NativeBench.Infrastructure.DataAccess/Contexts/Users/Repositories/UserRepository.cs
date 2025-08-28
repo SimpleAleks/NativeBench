@@ -1,9 +1,9 @@
-﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using NativeBench.Application.Contexts.Users.Repositories;
+using NativeBench.Application.Mappers;
 using NativeBench.Contracts.Contexts.Users;
 using NativeBench.Domain.Contexts.Users;
+using NativeBench.Infrastructure.MapperConfiguration;
 using NativeBench.Infrastructure.Repositories;
 
 namespace NativeBench.Infrastructure.DataAccess.Contexts.Users.Repositories;
@@ -28,7 +28,7 @@ public class UserRepository : IUserRepository
     {
         return _repository.Query()
             .Where(x => x.Id == id)
-            .ProjectTo<UserOrdersStatisticDto>(_mapper.ConfigurationProvider)
+            .ProjectTo<User, UserOrdersStatisticDto>()
             .FirstOrDefaultAsync(cancellationToken);
     }
 

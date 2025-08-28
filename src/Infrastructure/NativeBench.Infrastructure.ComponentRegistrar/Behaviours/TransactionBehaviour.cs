@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 
 namespace NativeBench.Infrastructure.ComponentRegistrar.Behaviours;
@@ -8,7 +8,7 @@ namespace NativeBench.Infrastructure.ComponentRegistrar.Behaviours;
 /// </summary>
 /// <typeparam name="TRequest">Тип запроса.</typeparam>
 /// <typeparam name="TResponse">Тип результата.</typeparam>
-public class TransactionBehaviour<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
+public class TransactionBehaviour<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : IMessage
 {
     private readonly DbContext _dbContext;
 
@@ -20,7 +20,7 @@ public class TransactionBehaviour<TRequest, TResponse> : IPipelineBehavior<TRequ
         _dbContext = dbContext;
     }
 
-    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
+    public async ValueTask<TResponse> Handle(TRequest message, MessageHandlerDelegate<TRequest, TResponse> next, CancellationToken cancellationToken)
     {
         var session = _dbContext.Database;
         var isExternalTransactionOpened = session.CurrentTransaction is not null;
@@ -30,7 +30,7 @@ public class TransactionBehaviour<TRequest, TResponse> : IPipelineBehavior<TRequ
             if (!isExternalTransactionOpened)
                 await session.BeginTransactionAsync(cancellationToken);
 
-            var result = await next(cancellationToken);
+            var result = await next(message, cancellationToken);
 
             await session.CommitTransactionAsync(cancellationToken);
 

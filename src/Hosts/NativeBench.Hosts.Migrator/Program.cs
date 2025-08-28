@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using NativeBench.Hosts.Migrator;
 using NativeBench.Hosts.Migrator.DbContexts;
 
 var builder = Host.CreateApplicationBuilder(args);

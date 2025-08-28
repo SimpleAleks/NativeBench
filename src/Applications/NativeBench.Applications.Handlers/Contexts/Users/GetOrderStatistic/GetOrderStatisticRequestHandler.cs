@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using NativeBench.Application.Contexts.Users.Services;
 using NativeBench.Contracts.Contexts.Users;
 
@@ -18,8 +18,8 @@ public class GetOrderStatisticRequestHandler : IRequestHandler<GetOrderStatistic
     }
 
     /// <inheritdoc />
-    public Task<UserOrdersStatisticDto?> Handle(GetOrderStatisticRequest request, CancellationToken cancellationToken)
+    public async ValueTask<UserOrdersStatisticDto?> Handle(GetOrderStatisticRequest request, CancellationToken cancellationToken)
     {
-        return _userService.GetOrdersStatistic(request.Id, cancellationToken);
+        return await _userService.GetOrdersStatistic(request.Id, cancellationToken);
     }
 }

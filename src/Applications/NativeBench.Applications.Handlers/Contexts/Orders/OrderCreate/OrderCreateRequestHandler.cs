@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using NativeBench.Application.Contexts.Orders.Services;
 using NativeBench.Contracts.Contexts.Orders;
 
@@ -18,8 +18,8 @@ public class OrderCreateRequestHandler : IRequestHandler<OrderCreateRequest, Ord
     }
 
     /// <inheritdoc />
-    public Task<OrderFullDto?> Handle(OrderCreateRequest request, CancellationToken cancellationToken)
+    public async ValueTask<OrderFullDto?> Handle(OrderCreateRequest request, CancellationToken cancellationToken)
     {
-        return _orderService.CreateAsync(request.Request, cancellationToken);
+        return await _orderService.CreateAsync(request.Request, cancellationToken);
     }
 }
