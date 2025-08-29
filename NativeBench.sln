@@ -35,6 +35,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NativeBench.Hosts.Migrator"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NativeBench.Applications.Handlers", "src\Applications\NativeBench.Applications.Handlers\NativeBench.Applications.Handlers.csproj", "{DE5B6593-E78C-42C4-8A9F-AAF3F599CDD3}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Crank", "Crank", "{7D5DF1CB-6E12-45F9-BDE6-CD3099CF3786}"
+	ProjectSection(SolutionItems) = preProject
+		Crank\hello.benchmarks.yml = Crank\hello.benchmarks.yml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
