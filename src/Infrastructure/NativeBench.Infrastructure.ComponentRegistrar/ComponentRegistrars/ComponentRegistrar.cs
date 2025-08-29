@@ -10,6 +10,7 @@ using NativeBench.Application.Contexts.Users.Services;
 using NativeBench.Application.Mappers;
 using NativeBench.Applications.Handlers.Contexts.Orders.GetById;
 using NativeBench.Infrastructure.ComponentRegistrar.Behaviours;
+using NativeBench.Infrastructure.DataAccess.Connections;
 using NativeBench.Infrastructure.DataAccess.Contexts.Orders.Repositories;
 using NativeBench.Infrastructure.DataAccess.Contexts.Products.Repositories;
 using NativeBench.Infrastructure.DataAccess.Contexts.Users.Repositories;
@@ -65,6 +66,7 @@ public static class ComponentRegistrar
         
         services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         services.AddScoped<DbContext>(sp => sp.GetRequiredService<NativeBenchDbContext>());
+        services.AddScoped<IDbConnectionFactory, DbConnectionFactory>();
     }
 
     private static void AddMapper(this IServiceCollection services)
